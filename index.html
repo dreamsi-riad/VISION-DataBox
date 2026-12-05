@@ -2183,11 +2183,11 @@
     }
 
     /* ---------- Dated class routine ---------- */
-    .routine-shell { max-width: 760px; margin: 0 auto; padding-top: 22px; }
+    .routine-shell { --routine-heading-size: .98rem; max-width: 760px; margin: 0 auto; padding-top: 22px; }
     .routine-toolbar { margin-bottom: 14px; }
     .routine-history-btn { min-height: 42px; flex-shrink: 0; }
     .routine-summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .routine-summary h2 { margin: 0; font-size: .98rem; color: var(--navy); }
+    .routine-summary h2 { margin: 0; font-size: var(--routine-heading-size); color: var(--navy); }
     .routine-count { font-size: .76rem; color: var(--muted); white-space: nowrap; }
     .routine-list { display: grid; gap: 10px; }
     .routine-date-group { display: grid; gap: 10px; }
@@ -2195,7 +2195,6 @@
     .routine-date-heading { margin: 0; color: #991b1b; font-size: .9rem; font-weight: 700; }
     .routine-row { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: var(--shadow-sm); }
     .routine-time { flex: 0 0 116px; border-right: 1px solid var(--line); padding-right: 12px; font-weight: 700; font-size: .9rem; color: var(--navy); font-variant-numeric: tabular-nums; }
-    .routine-class-date { display: block; margin-top: 4px; color: var(--muted); font-size: .72rem; font-weight: 500; line-height: 1.4; }
     .routine-details { flex: 1; min-width: 0; }
     .routine-title { margin: 0 0 2px; font-size: .94rem; color: var(--ink); line-height: 1.4; overflow-wrap: anywhere; }
     .routine-audience { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .76rem; line-height: 1.4; }
@@ -2215,7 +2214,7 @@
     .routine-status p { margin: 0; font-size: .83rem; }
     .routine-status .btn { margin-top: 12px; }
     .routine-admin-shell { padding-top: 0; }
-    .routine-add-btn { min-height: 40px; min-width: 176px; justify-content: center; padding: 8px 18px; font-size: .82rem; white-space: nowrap; }
+    .routine-add-btn { min-height: 40px; min-width: 200px; justify-content: center; padding: 8px 18px; font-size: var(--routine-heading-size); white-space: nowrap; }
     .schedule-modal { max-width: 600px; padding: 22px; }
     .schedule-modal .modal-head { margin-bottom: 14px; }
     .schedule-modal .modal-head h2 { font-size: 1.18rem; }
@@ -2257,7 +2256,7 @@
       header .brand-mark { display: none; }
       header .header-feature-btn[data-feature="routine"] { padding-left: 8px; padding-right: 8px; }
       header .header-feature-btn[data-feature="routine"] svg { display: none; }
-      .routine-summary h2 { font-size: .88rem; }
+      .routine-shell { --routine-heading-size: .88rem; }
       #adminView .tabs { gap: 5px; }
       #adminView .tab-btn { gap: 5px; padding: 12px 9px; font-size: .72rem; }
       #adminView .tab-btn svg { display: none; }
@@ -2283,7 +2282,7 @@
         <div class="brand-sub">Academic Information Directory</div>
       </div>
       </a>
-      <nav id="headerFeatureBtns" class="header-feature-nav" aria-label="Features"></nav>
+      <nav id="headerFeatureBtns" class="header-feature-nav" aria-label="Features" lang="en"></nav>
     </div>
     <div class="header-actions">
       <div class="live-pill"><i class="pulse"></i>LIVE SYNC</div>
@@ -2810,7 +2809,6 @@
     let scheduleSaving = false, scheduleReturnFocus = null;
     const deletingScheduleIds = new Set();
     const routineDateFormat = new Intl.DateTimeFormat("bn-BD", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" });
-    const routineShortDateFormat = new Intl.DateTimeFormat("bn-BD", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
     const dhakaDateFormat = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka", year: "numeric", month: "2-digit", day: "2-digit" });
 
     // Edit distance (Levenshtein) - typo tolerance
@@ -3182,10 +3180,9 @@
 
     function routineClassMarkup(row, admin) {
       const busy = deletingScheduleIds.has(row.id);
-      const dateLabel = admin ? `<span class="routine-class-date" title="${escapeRoutineText(routineDateLabel(row.class_date))}">${escapeRoutineText(routineShortDateFormat.format(new Date(row.class_date + "T00:00:00Z")))}</span>` : "";
       const teacher = escapeRoutineText(row.teacher_name);
       return `<article class="routine-row${admin ? " routine-row-admin" : ""}">
-        <div class="routine-time">${routineTimeLabel(row.class_time)}${dateLabel}</div>
+        <div class="routine-time">${routineTimeLabel(row.class_time)}</div>
         <div class="routine-details">
           <h3 class="routine-title">${escapeRoutineText(row.title)}</h3>
           <div class="routine-audience">
@@ -3264,13 +3261,18 @@
           results.innerHTML = `<div class="routine-status"><strong>${message}</strong></div>`;
           return;
         }
-        if (admin) { results.innerHTML = list.map(row => routineClassMarkup(row, true)).join(""); return; }
         const groups = new Map();
         list.forEach(row => {
           if (!groups.has(row.class_date)) groups.set(row.class_date, []);
           groups.get(row.class_date).push(row);
         });
-        results.innerHTML = [...groups].map(([date, rows]) => `<section class="routine-date-group" aria-label="${escapeRoutineText(routineDateLabel(date))}"><h3 class="routine-date-heading">${date === today ? "আজ · " : ""}${escapeRoutineText(routineDateLabel(date))}</h3>${rows.map(row => routineClassMarkup(row, false)).join("")}</section>`).join("");
+        results.innerHTML = [...groups].map(([date, rows]) => {
+          const dateLabel = escapeRoutineText(routineDateLabel(date));
+          return `<section class="routine-date-group" aria-label="${dateLabel}">
+            <h3 class="routine-date-heading">${date === today ? "আজ · " : ""}${dateLabel}</h3>
+            ${rows.map(row => routineClassMarkup(row, admin)).join("")}
+          </section>`;
+        }).join("");
       });
     }
 
@@ -3459,7 +3461,7 @@
         return;
       }
       const routineLink = `<button type="button" class="btn btn-outline header-feature-btn${mode === "routine" ? " is-active" : ""}" data-feature="routine" onclick="showRoutineView()" aria-label="Class Routine"${mode === "routine" ? ' aria-current="page"' : ""}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Class Routine</button>`;
-      const adminLink = `<button type="button" class="btn btn-gold header-feature-btn" onclick="showAdminView()" aria-label="এডমিন প্যানেলে ফিরে যান" title="এডমিন প্যানেলে ফিরে যান"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="header-admin-label">এডমিন কন্ট্রোল</span></button>`;
+      const adminLink = `<button type="button" class="btn btn-gold header-feature-btn" onclick="showAdminView()" aria-label="Admin Control" title="Admin Control"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="header-admin-label">Admin Control</span></button>`;
       const homeIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 10 9-7 9 7v11H3Z"/><path d="M9 21v-8h6v8"/></svg>';
       const logoutLink = `<button type="button" class="btn btn-outline" onclick="logout()" title="লগআউট করুন" aria-label="লগআউট করুন"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg><span class="header-logout-label">Logout</span></button>`;
       let status = "";
@@ -3468,10 +3470,10 @@
       } else if (mode === "admin-preview") {
         features.innerHTML = routineLink + adminLink;
       } else if (mode === "admin") {
-        features.innerHTML = routineLink + `<button type="button" class="btn btn-outline header-feature-btn" onclick="adminPreviewPublic()" title="ইউজার হিসেবে হোম পেজ দেখুন" aria-label="ইউজার হিসেবে হোম পেজ দেখুন">${homeIcon}<span class="header-admin-label">হোম পেজ দেখুন</span></button>`;
+        features.innerHTML = routineLink + `<button type="button" class="btn btn-outline header-feature-btn" onclick="adminPreviewPublic()" title="View Home as a User" aria-label="View Home as a User">${homeIcon}<span class="header-admin-label">View Home</span></button>`;
         status = '<span class="auth-status-pill admin-badge">Admin</span>';
       } else if (mode === "routine") {
-        features.innerHTML = routineLink + `<button type="button" class="btn btn-outline header-feature-btn" onclick="returnToDatabox()" aria-label="ডাটাবক্সে ফিরে যান" title="ডাটাবক্সে ফিরে যান">${homeIcon}<span class="header-admin-label">ডাটাবক্স</span></button>` + (authRole === "admin" ? adminLink : "");
+        features.innerHTML = routineLink + `<button type="button" class="btn btn-outline header-feature-btn" onclick="returnToDatabox()" aria-label="Back to DataBox" title="Back to DataBox">${homeIcon}<span class="header-admin-label">DataBox</span></button>` + (authRole === "admin" ? adminLink : "");
       }
       container.innerHTML = status + logoutLink;
     }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap"
     rel="stylesheet">
   <style>
     :root {
@@ -44,7 +44,7 @@
         radial-gradient(at 0% 100%, rgba(15, 34, 73, .04) 0px, transparent 50%);
       background-attachment: fixed;
       color: var(--ink);
-      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Serif Bengali', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -112,7 +112,7 @@
     }
 
     .brand-title {
-      font-family: 'Source Serif 4', serif;
+      font-family: 'Source Serif 4', 'Noto Serif Bengali', serif;
       font-size: 1.32rem;
       font-weight: 700;
       line-height: 1.1;
@@ -697,7 +697,7 @@
     }
 
     .course-name {
-      font-family: 'Source Serif 4', serif;
+      font-family: 'Source Serif 4', 'Noto Serif Bengali', serif;
       font-size: 1.22rem;
       font-weight: 700;
       color: var(--navy);
@@ -1149,7 +1149,7 @@
 
     .modal-head h2 {
       margin: 0;
-      font-family: 'Source Serif 4', serif;
+      font-family: 'Source Serif 4', 'Noto Serif Bengali', serif;
       font-size: 1.4rem;
       color: var(--navy)
     }
@@ -1196,7 +1196,7 @@
     }
 
     .viewer-head h3 {
-      font-family: 'Source Serif 4', serif;
+      font-family: 'Source Serif 4', 'Noto Serif Bengali', serif;
       margin: 0;
       font-size: 1.32rem;
       color: var(--navy)
@@ -1903,7 +1903,7 @@
     }
 
     .login-gateway-header h2 {
-      font-family: 'Source Serif 4', serif;
+      font-family: 'Source Serif 4', 'Noto Serif Bengali', serif;
       font-size: 1.62rem;
       color: var(--navy);
       margin: 0 0 6px;
@@ -2184,10 +2184,7 @@
 
     /* ---------- Dated class routine ---------- */
     .routine-shell { max-width: 760px; margin: 0 auto; padding-top: 22px; }
-    .routine-toolbar { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
-    .routine-day-field { flex: 1; min-width: 0; }
-    .routine-day-field label { display: block; font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-    .routine-day-field input[type="date"] { width: 100%; min-width: 0; height: 40px; border: 1px solid #dcd7cc; border-radius: 9px; padding: 0 10px; color: var(--navy); background: #fff; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-sm); }
+    .routine-toolbar { margin-bottom: 14px; }
     .routine-history-btn { min-height: 42px; flex-shrink: 0; }
     .routine-summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
     .routine-summary h2 { margin: 0; font-size: .98rem; color: var(--navy); }
@@ -2201,7 +2198,11 @@
     .routine-class-date { display: block; margin-top: 4px; color: var(--muted); font-size: .72rem; font-weight: 500; line-height: 1.4; }
     .routine-details { flex: 1; min-width: 0; }
     .routine-title { margin: 0 0 2px; font-size: .94rem; color: var(--ink); line-height: 1.4; overflow-wrap: anywhere; }
-    .routine-audience { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; color: var(--muted); font-size: .76rem; overflow-wrap: anywhere; }
+    .routine-audience { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .76rem; line-height: 1.4; }
+    .routine-level { min-width: 0; overflow-wrap: anywhere; }
+    .routine-teacher { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 50%; color: var(--navy); font-weight: 600; }
+    .routine-teacher svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .routine-teacher-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .routine-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .routine-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 32px; padding: 6px 9px; border: 1px solid; border-radius: 8px; font-size: .76rem; font-weight: 600; line-height: 1.2; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s, color .15s; }
     .routine-actions button svg { width: 13px; height: 13px; flex-shrink: 0; }
@@ -2214,28 +2215,24 @@
     .routine-status p { margin: 0; font-size: .83rem; }
     .routine-status .btn { margin-top: 12px; }
     .routine-admin-shell { padding-top: 0; }
-    .routine-add-btn { min-height: 40px; padding: 8px 12px; font-size: .82rem; white-space: nowrap; }
-    .schedule-modal { max-width: 560px; padding: 22px; }
+    .routine-add-btn { min-height: 40px; min-width: 176px; justify-content: center; padding: 8px 18px; font-size: .82rem; white-space: nowrap; }
+    .schedule-modal { max-width: 600px; padding: 22px; }
     .schedule-modal .modal-head { margin-bottom: 14px; }
     .schedule-modal .modal-head h2 { font-size: 1.18rem; }
     .schedule-modal .field { min-width: 0; margin-bottom: 10px; }
     .schedule-modal .field label { margin-bottom: 4px; }
     .schedule-modal .field input { min-height: 38px; padding: 8px 10px; border-radius: 8px; }
-    .schedule-modal input[type="time"] { height: 40px; min-width: 0; cursor: pointer; }
+    .schedule-modal .selection-only-picker { height: 40px; min-width: 0; cursor: pointer; }
     .schedule-modal .modal-actions { margin-top: 12px; padding-top: 12px; gap: 8px; }
     .schedule-modal .modal-actions .btn { min-height: 36px; padding: 8px 11px; font-size: .8rem; }
     .schedule-modal .error-text:empty, .schedule-feedback:empty { display: none; }
     .selection-only-picker { caret-color: transparent; user-select: none; -webkit-user-select: none; }
-    .schedule-day-note { display: inline-block; color: #79551d; background: #fdf8eb; border: 1px solid #ebd8ac; border-radius: 7px; padding: 3px 8px; font-size: .74rem; margin-top: 6px; }
     .schedule-feedback { min-height: 20px; color: #047857; font-size: .82rem; margin: 0 0 10px; }
     .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
     @media(max-width:700px) {
       .routine-shell { padding-top: 16px; }
       .routine-admin-shell { padding-top: 0; }
-      .routine-toolbar { gap: 8px; }
-      .routine-day-field input[type="date"] { height: 40px; }
       .routine-history-btn { min-height: 40px; font-size: .8rem; }
-      .routine-add-btn { min-height: 40px; padding: 8px 10px; font-size: .78rem; }
       .routine-row { padding: 8px 12px; gap: 10px; flex-wrap: wrap; }
       .routine-time { flex-basis: 104px; padding-right: 12px; font-size: .86rem; }
       .routine-title { font-size: .94rem; }
@@ -2592,11 +2589,7 @@
     <div class="admin-section" id="tab-routine">
       <div class="routine-shell routine-admin-shell">
         <div class="routine-toolbar">
-          <div class="routine-day-field">
-            <label for="adminRoutineDay">নতুন ক্লাসের তারিখ</label>
-            <input type="date" id="adminRoutineDay" class="selection-only-picker" required min="0001-01-01" max="9999-12-31" inputmode="none" autocomplete="off" title="তারিখ বাছুন">
-          </div>
-          <button type="button" class="btn btn-navy routine-add-btn" id="scheduleAddBtn">＋ ক্লাস যোগ করুন</button>
+          <button type="button" class="btn btn-navy routine-add-btn" id="scheduleAddBtn" aria-haspopup="dialog">＋ ক্লাস যোগ করুন</button>
         </div>
         <div class="routine-summary">
           <h2 id="adminRoutineDayHeading">আজ ও পরের সব ক্লাস</h2>
@@ -2608,28 +2601,35 @@
     </div>
   </main>
 
-  <!-- Class editor: date is selected in the admin panel. -->
+  <!-- Class editor -->
   <div class="overlay" id="scheduleOverlay">
-    <div class="modal schedule-modal" role="dialog" aria-modal="true" aria-labelledby="scheduleFormTitle" aria-describedby="scheduleFormDay">
+    <div class="modal schedule-modal" role="dialog" aria-modal="true" aria-labelledby="scheduleFormTitle">
       <div class="modal-head">
-        <div>
-          <h2 id="scheduleFormTitle">ক্লাস যোগ করুন</h2>
-          <span class="schedule-day-note" id="scheduleFormDay"></span>
-        </div>
+        <h2 id="scheduleFormTitle">ক্লাস যোগ করুন</h2>
         <button type="button" class="viewer-close" id="scheduleCloseBtn" aria-label="বন্ধ করুন">&times;</button>
       </div>
       <form id="scheduleForm">
+        <div class="two-col">
+          <div class="field">
+            <label for="schedule_date">ক্লাসের তারিখ</label>
+            <input id="schedule_date" class="selection-only-picker" type="date" required min="0001-01-01" max="9999-12-31" inputmode="none" autocomplete="off" title="তারিখ বাছুন">
+          </div>
+          <div class="field">
+            <label for="schedule_time">সময় (বাংলাদেশ)</label>
+            <input id="schedule_time" class="selection-only-picker" type="time" required step="60" inputmode="none" autocomplete="off" title="সময় বাছুন">
+          </div>
+        </div>
         <div class="field">
-          <label for="schedule_level">১. Level / কাদের জন্য</label>
+          <label for="schedule_level">Level / কাদের জন্য</label>
           <input id="schedule_level" required maxlength="600" placeholder="যেমন: BBA · 1st Year · Accounting · NU">
         </div>
         <div class="field">
-          <label for="schedule_title">২. ক্লাসের টাইটেল</label>
+          <label for="schedule_title">ক্লাসের টাইটেল</label>
           <input id="schedule_title" required maxlength="200" placeholder="যেমন: Accounting — Chapter 3">
         </div>
         <div class="field">
-          <label for="schedule_time">৩. সময় (বাংলাদেশ)</label>
-          <input id="schedule_time" class="selection-only-picker" type="time" required step="60" inputmode="none" autocomplete="off" title="সময় বাছুন">
+          <label for="schedule_teacher">শিক্ষকের নাম</label>
+          <input id="schedule_teacher" type="text" maxlength="120">
         </div>
         <div class="error-text" id="scheduleFormError" role="alert"></div>
         <div class="modal-actions">
@@ -2806,7 +2806,7 @@
     let currentView = "gateway", databoxScrollY = 0, handlingViewHistory = true, authSessionVersion = 0;
     let scheduleRows = [], schedulesLoaded = false, schedulesLoading = false, schedulesError = "";
     let schedulesPending = null, scheduleRequestVersion = 0, schedulesLoadedAt = 0;
-    let routineShowPrevious = false, lastRoutineDate = "", scheduleEditingId = null, scheduleFormDate = "";
+    let routineShowPrevious = false, lastRoutineDate = "", scheduleEditingId = null;
     let scheduleSaving = false, scheduleReturnFocus = null;
     const deletingScheduleIds = new Set();
     const routineDateFormat = new Intl.DateTimeFormat("bn-BD", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" });
@@ -3170,8 +3170,6 @@
     function refreshRoutineDate(now = new Date()) {
       const key = dhakaDateKey(now);
       if (key === lastRoutineDate) return;
-      const input = document.getElementById("adminRoutineDay");
-      if (!input.value || input.value === lastRoutineDate) input.value = key;
       lastRoutineDate = key;
       renderRoutineViews();
     }
@@ -3185,7 +3183,24 @@
     function routineClassMarkup(row, admin) {
       const busy = deletingScheduleIds.has(row.id);
       const dateLabel = admin ? `<span class="routine-class-date" title="${escapeRoutineText(routineDateLabel(row.class_date))}">${escapeRoutineText(routineShortDateFormat.format(new Date(row.class_date + "T00:00:00Z")))}</span>` : "";
-      return `<article class="routine-row${admin ? " routine-row-admin" : ""}"><div class="routine-time">${routineTimeLabel(row.class_time)}${dateLabel}</div><div class="routine-details"><h3 class="routine-title">${escapeRoutineText(row.title)}</h3><div class="routine-audience">${escapeRoutineText(row.level)}</div></div>${admin ? `<div class="routine-actions"><button type="button" class="btn-admin-edit" data-schedule-edit="${row.id}" aria-label="ক্লাস এডিট করুন"${busy ? " disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"/></svg>এডিট</button><button type="button" class="btn-admin-delete" data-schedule-delete="${row.id}" aria-label="ক্লাস মুছুন"${busy ? " disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/></svg>${busy ? "মুছছে…" : "মুছুন"}</button></div>` : ""}</article>`;
+      const teacher = escapeRoutineText(row.teacher_name);
+      return `<article class="routine-row${admin ? " routine-row-admin" : ""}">
+        <div class="routine-time">${routineTimeLabel(row.class_time)}${dateLabel}</div>
+        <div class="routine-details">
+          <h3 class="routine-title">${escapeRoutineText(row.title)}</h3>
+          <div class="routine-audience">
+            <span class="routine-level">${escapeRoutineText(row.level)}</span>
+            ${teacher ? `<span class="routine-teacher" title="শিক্ষক: ${teacher}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span class="routine-teacher-name">${teacher}</span>
+            </span>` : ""}
+          </div>
+        </div>
+        ${admin ? `<div class="routine-actions">
+          <button type="button" class="btn-admin-edit" data-schedule-edit="${row.id}" aria-label="ক্লাস এডিট করুন"${busy ? " disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"/></svg>এডিট</button>
+          <button type="button" class="btn-admin-delete" data-schedule-delete="${row.id}" aria-label="ক্লাস মুছুন"${busy ? " disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/></svg>${busy ? "মুছছে…" : "মুছুন"}</button>
+        </div>` : ""}
+      </article>`;
     }
 
     function useSelectionOnlyPicker(input) {
@@ -3242,7 +3257,7 @@
         count.textContent = `${list.length.toLocaleString("bn-BD")}টি ক্লাস`;
         if (!list.length) {
           const message = admin ? "আজ থেকে সামনে কোনো ক্লাস নির্ধারিত নেই" : routineShowPrevious ? "আগের কোনো ক্লাস পাওয়া যায়নি" : "আজ বা পরের তারিখে কোনো ক্লাস নির্ধারিত নেই";
-          results.innerHTML = `<div class="routine-status"><strong>${message}</strong><p>${admin ? "তারিখ বেছে নতুন ক্লাস যোগ করুন।" : ""}</p></div>`;
+          results.innerHTML = `<div class="routine-status"><strong>${message}</strong></div>`;
           return;
         }
         if (admin) { results.innerHTML = list.map(row => routineClassMarkup(row, true)).join(""); return; }
@@ -3341,23 +3356,23 @@
       if (authRole !== "admin" || scheduleSaving) return;
       const row = id === null ? null : scheduleRows.find(item => item.id === id);
       if (id !== null && !row) return;
-      const dateInput = document.getElementById("adminRoutineDay");
-      if (!row && (!dateInput.reportValidity() || !validRoutineDate(dateInput.value))) return;
       scheduleEditingId = id;
-      scheduleFormDate = row ? row.class_date : dateInput.value;
       scheduleReturnFocus = opener || document.activeElement;
       document.getElementById("scheduleForm").reset();
+      const dateInput = document.getElementById("schedule_date");
+      dateInput.value = row?.class_date ?? dhakaDateKey();
       if (row) {
         document.getElementById("schedule_level").value = row.level;
         document.getElementById("schedule_title").value = row.title;
         document.getElementById("schedule_time").value = row.class_time;
+        document.getElementById("schedule_teacher").value = row.teacher_name ?? "";
       }
       document.getElementById("scheduleFormTitle").textContent = row ? "ক্লাস পরিবর্তন করুন" : "ক্লাস যোগ করুন";
       document.getElementById("scheduleSaveBtn").textContent = row ? "পরিবর্তন সংরক্ষণ" : "ক্লাস যোগ করুন";
-      document.getElementById("scheduleFormDay").textContent = routineDateLabel(scheduleFormDate);
       document.getElementById("scheduleFormError").textContent = "";
       document.getElementById("scheduleOverlay").classList.add("show");
-      document.getElementById(row ? "schedule_title" : "schedule_level").focus();
+      if (row) document.getElementById("schedule_title").focus();
+      else dateInput.focus();
     }
 
     function closeScheduleForm(restoreFocus = true) {
@@ -3379,10 +3394,18 @@
       event.preventDefault();
       if (authRole !== "admin" || scheduleSaving || !document.getElementById("scheduleForm").reportValidity()) return;
       const error = document.getElementById("scheduleFormError"), title = document.getElementById("schedule_title").value.trim();
+      const dateInput = document.getElementById("schedule_date");
+      if (!validRoutineDate(dateInput.value)) { error.textContent = "সঠিক তারিখ বাছুন।"; dateInput.focus(); return; }
       if (!title) { error.textContent = "ক্লাসের টাইটেল লিখুন।"; document.getElementById("schedule_title").focus(); return; }
       const level = document.getElementById("schedule_level").value.trim();
       if (!level) { error.textContent = "কাদের জন্য ক্লাস, তা Level ঘরে লিখুন।"; document.getElementById("schedule_level").focus(); return; }
-      const data = { class_date: scheduleFormDate, level, title, class_time: document.getElementById("schedule_time").value };
+      const data = {
+        class_date: dateInput.value,
+        level,
+        title,
+        class_time: document.getElementById("schedule_time").value,
+        teacher_name: document.getElementById("schedule_teacher").value.trim()
+      };
       const editing = scheduleEditingId, session = authSessionVersion;
       scheduleSaving = true;
       error.textContent = "";
@@ -3624,7 +3647,6 @@
       scheduleFeedback("");
       deletingScheduleIds.clear();
       routineShowPrevious = false;
-      document.getElementById("adminRoutineDay").value = dhakaDateKey();
       renderRoutineViews();
       adminToken = null;
       userToken = null;
@@ -4005,7 +4027,6 @@
 
     document.querySelectorAll("input.selection-only-picker").forEach(useSelectionOnlyPicker);
     document.getElementById("routinePreviousBtn").onclick = () => { routineShowPrevious = !routineShowPrevious; renderRoutineViews(); };
-    document.getElementById("adminRoutineDay").onchange = () => scheduleFeedback("");
     ["routineResults", "adminRoutineResults"].forEach(id => document.getElementById(id).addEventListener("click", event => {
       const retry = event.target.closest("[data-routine-retry]");
       if (retry) { loadSchedules(true); return; }

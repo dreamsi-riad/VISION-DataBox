@@ -2199,7 +2199,7 @@
     .routine-details { flex: 1; min-width: 0; }
     .routine-title { margin: 0 0 2px; font-size: .94rem; color: var(--ink); line-height: 1.4; overflow-wrap: anywhere; }
     .routine-audience { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .76rem; line-height: 1.4; }
-    .routine-level { min-width: 0; overflow-wrap: anywhere; color: var(--red); font-weight: 700; }
+    .routine-level { min-width: 0; overflow-wrap: anywhere; color: #7c2d24; font-weight: 700; }
     .routine-teacher { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 50%; color: var(--navy); font-weight: 600; }
     .routine-teacher svg { width: 13px; height: 13px; flex-shrink: 0; color: #2563eb; }
     .routine-teacher-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -3191,7 +3191,11 @@
           <div class="routine-audience">
             <span class="routine-level">${escapeRoutineText(row.level)}</span>
             ${teacher ? `<span class="routine-teacher" title="শিক্ষক: ${teacher}">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="12" fill="currentColor"/>
+                <circle cx="12" cy="8" r="3.25" fill="#fff"/>
+                <path d="M6 18v-1a6 4.5 0 0 1 12 0v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1Z" fill="#fff"/>
+              </svg>
               <span class="routine-teacher-name">${teacher}</span>
             </span>` : ""}
           </div>
